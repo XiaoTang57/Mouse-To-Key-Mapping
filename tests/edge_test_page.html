@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Mouse-To-Key Mapping Edge Test</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { min-height: 6000px; padding: 36px; font-family: "Microsoft YaHei UI", sans-serif; background: #f8fafc; color: #0f172a; box-sizing: border-box; }
+  h1 { font-size: 26px; margin: 0 0 12px 0; }
+  p { font-size: 16px; color: #475569; }
+  #pad { margin-top: 24px; height: 300px; border: 2px dashed #cbd5e1; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #64748b; }
+</style>
+</head>
+<body tabindex="0">
+  <h1>Mouse-To-Key Mapping · Microsoft Edge 兼容性测试</h1>
+  <p>本页面会记录收到的 keydown / keyup / mousedown / mouseup / click / contextmenu / scroll 事件。</p>
+  <div id="pad">在此区域点击 / 使用鼠标按键（页面高度 6000px，用于验证空格滚动）</div>
+<script>
+(function () {
+  let seq = 0;
+  function report(type, data) {
+    const payload = Object.assign({ seq: ++seq, type: type, t: performance.now() }, data || {});
+    try {
+      fetch('/event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function keyInfo(e) {
+    return {
+      key: e.key, code: e.code, keyCode: e.keyCode, repeat: !!e.repeat,
+      ctrl: !!e.ctrlKey, shift: !!e.shiftKey, alt: !!e.altKey, meta: !!e.metaKey,
+      isComposing: !!e.isComposing
+    };
+  }
+  window.addEventListener('keydown', function (e) { report('keydown', keyInfo(e)); }, true);
+  window.addEventListener('keyup', function (e) { report('keyup', keyInfo(e)); }, true);
+  window.addEventListener('mousedown', function (e) { report('mousedown', { button: e.button, buttons: e.buttons }); }, true);
+  window.addEventListener('mouseup', function (e) { report('mouseup', { button: e.button, buttons: e.buttons }); }, true);
+  window.addEventListener('click', function (e) { report('click', { button: e.button, detail: e.detail }); }, true);
+  window.addEventListener('auxclick', function (e) { report('auxclick', { button: e.button }); }, true);
+  window.addEventListener('contextmenu', function (e) { report('contextmenu', { button: e.button }); }, true);
+  let scrollTimer = null;
+  window.addEventListener('scroll', function () {
+    if (scrollTimer) return;
+    scrollTimer = setTimeout(function () {
+      scrollTimer = null;
+      report('scroll', { scrollY: Math.round(window.scrollY) });
+    }, 60);
+  }, { passive: true });
+  window.addEventListener('load', function () {
+    report('load', { scrollY: Math.round(window.scrollY) });
+    try { window.focus(); document.body.focus(); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
