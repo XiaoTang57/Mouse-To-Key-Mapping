@@ -8,6 +8,14 @@
 - 配置文件：`<project-folder>\config.json`
 - 桌面快捷方式：`Mouse-To-Key Mapping`（指向上面的 EXE）
 
+## 快速下载
+
+1. 打开 [Latest Release](https://github.com/TANG123456-zh/Mouse-To-Key-Mapping/releases/latest)，在 **Assets** 中下载 `Mouse-To-Key Mapping.exe`。
+2. 将 EXE 放到你有写入权限的文件夹中，双击即可运行；无需安装，也不需要安装 Python。
+3. 首次运行时，`config.json` 与 `logs\` 会在 EXE 所在目录自动创建。
+
+> EXE 未做代码签名，Windows SmartScreen 可能在首次启动时提示确认；请仅运行从本仓库 Releases 页面下载的副本。
+
 ---
 
 ## 1. 启动与退出

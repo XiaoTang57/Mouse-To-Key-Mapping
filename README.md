@@ -43,9 +43,11 @@ The program runs in the system tray, provides a Chinese-language settings window
 
 ### Option 1: Run the prebuilt executable
 
-1. Download or clone this repository.
-2. Run `Mouse-To-Key Mapping.exe` from the project folder or create a shortcut to it.
-3. Keep the executable in a writable folder. `config.json` and the `logs\` directory are created next to it at runtime.
+1. Open the [latest release](https://github.com/TANG123456-zh/Mouse-To-Key-Mapping/releases/latest) and download `Mouse-To-Key Mapping.exe` from the **Assets** section.
+2. Put the executable in a writable folder you own and double-click it to run. No installation or Python installation is required.
+3. `config.json` and the `logs\` directory are created next to the executable at runtime.
+
+> The executable is not code-signed, so Windows SmartScreen may ask for confirmation on first launch. Only run a copy downloaded from this repository's Releases page.
 
 ### Option 2: Run from source
 
