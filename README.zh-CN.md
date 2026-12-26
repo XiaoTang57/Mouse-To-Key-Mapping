@@ -10,8 +10,8 @@
 
 ## 快速下载
 
-1. 打开 [Latest Release](https://github.com/TANG123456-zh/Mouse-To-Key-Mapping/releases/latest)，在 **Assets** 中下载 `Mouse-To-Key Mapping.exe`。
-2. 将 EXE 放到你有写入权限的文件夹中，双击即可运行；无需安装，也不需要安装 Python。
+1. 打开 [Latest Release](https://github.com/TANG123456-zh/Mouse-To-Key-Mapping/releases/latest)，在 **Assets** 中下载 `Mouse-To-Key.Mapping.exe` 并双击运行；GitHub 会把 Release 附件名中的空格自动替换为点号，下载后也可以手动改名回 `Mouse-To-Key Mapping.exe`。也可以下载 `Mouse-To-Key-Mapping-v2.0.0-win64.zip`，解压后运行其中的 `Mouse-To-Key Mapping.exe`。
+2. 将 EXE 放到你有写入权限的文件夹中；无需安装，也不需要安装 Python。
 3. 首次运行时，`config.json` 与 `logs\` 会在 EXE 所在目录自动创建。
 
 > EXE 未做代码签名，Windows SmartScreen 可能在首次启动时提示确认；请仅运行从本仓库 Releases 页面下载的副本。
